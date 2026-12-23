@@ -1,0 +1,6 @@
+ summary=panel.querySelector('#summary'), status=panel.querySelector('#status');
+const fields=[['name','نام داخل بازی'],['rank','درجه'],['duration','مدت فعالیت'],['army','ارتش'],['purchases','خریدهای درون بازی'],['full','ارتش‌های فول'],['age','سن'],['wins','برد'],['losses','باخت'],['id','آیدی بازی'],['notes','توضیحات اضافی']];
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);summary.value='درخواست عضویت در کلن جنگ جزیره\n'+fields.map(([k,l])=>l+': '+(data.get(k)||'—')).join('\n');panel.hidden=false;status.textContent='';panel.scrollIntoView({behavior:'smooth'});});
+panel.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary.value);status.textContent='متن کپی شد.';}catch(e){summary.focus();summary.select();status.textContent='متن را انتخاب و دستی کپی کنید.';}};
+panel.querySelector('#open').onclick=()=>{window.open('https://ble.ir/SKYPLAY','_blank','noopener,noreferrer');};
+</script></html>
