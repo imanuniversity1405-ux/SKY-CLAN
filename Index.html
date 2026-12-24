@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKY-MOSSAD | ثبت‌نام کلن</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  color:#f4e6c5;
+  background:
+    linear-gradient(#000b,#000e),
+    url("background.webp") center/cover fixed,
+    #080808;
+  min-height:100vh;
+}
+.container{
+  width:min(94%,650px);
+  margin:30px auto;
+  padding:24px;
+  background:rgba(12,12,12,.94);
+  border:1px solid #a77b29;
+  border-radius:22px;
+  box-shadow:0 0 30px #d4af3733;
+}
+header{text-align:center;margin-bottom:25px}
+.logo{
+  font-size:42px;
+  color:#ffd76a;
+  text-shadow:0 0 18px #d4af37;
+}
+h1{
+  direction:ltr;
+  color:#e8bb51;
+  letter-spacing:4px;
+  font-size:clamp(24px,6vw,40px);
+}
+p{line-height:1.9}
+label{
+  display:block;
+  margin:14px 0 7px;
+  color:#e6bd65;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #665127;
+  background:#191919;
+  color:white;
+  border-radius:10px;
+  font:inherit;
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:#ffd76a;
+  box-shadow:0 0 10px #d4af3744;
+}
+button{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border:1px solid #e5bc5d;
+  border-radius:12px;
+  background:linear-gradient(120deg,#211a0e,#6c501c,#211a0e);
+  color:#ffe5a2;
+  font:bold 16px Tahoma;
+  cursor:pointer;
+  transition:.25s;
+}
+button:hover{
+  box-shadow:0 0 20px #d4af3788;
+  transform:translateY(-2px);
+}
+button:active{transform:scale(.98)}
+#result{
+  white-space:pre-wrap;
+  background:#151515;
+  border:1px solid #705622;
+  padding:15px;
+  border-radius:10px;
+  line-height:2;
+}
+footer{
+  text-align:center;
+  color:#b9954b;
+  font-size:12px;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+<header>
+<div class="logo">★</div>
+<h1>SKY-MOSSAD</h1>
+<p>سامانه ثبت‌نام کلن بازی جنگ جزیره</p>
+</header>
+
+<form id="register">
+<label>نام داخل بازی</label>
+<input id="name" required placeholder="نام بازیکن">
+
+<label>آیدی بازی</label>
+<input id="gameid" required placeholder="شناسه بازی">
+
+<label>رنک بازیکن</label>
+<input id="rank" required placeholder="رنک فعلی">
+
+<label>مدت فعالیت در بازی</label>
+<input id="duration" required placeholder="مثلاً ۶ ماه">
+
+<label>نوع ارتش</label>
+<input id="army" required placeholder="نوع ارتش">
+
+<label>آیا تمام ارتش‌ها را دارید؟</label>
+<select id="allarmy">
+<option>بله</option>
+<option>خیر</option>
+</select>
+
+<label>سابقه خرید در بازی</label>
+<select id="purchase">
+<option>خیر</option>
+<option>بله</option>
+</select>
+
+<label>سن (اختیاری)</label>
+<input id="age" type="number" min="1" max="120">
+
+<label>تعداد برد</label>
+<input id="wins" type="number" min="0">
+
+<label>تعداد باخت</label>
+<input id="losses" type="number" min="0">
+
+<label>توضیحات بیشتر</label>
+<textarea id="notes" rows="4"></textarea>
+
+<label>انتخاب لیدر</label>
+<select id="leader">
+<option value="SKYPLAY">لیدر اول - SKYPLAY</option>
+<option value="danial0052">لیدر دوم - danial0052</option>
+</select>
+
+<button type="submit">ثبت و ساخت فرم عضویت</button>
+</form>
+
+<section id="summary" hidden>
+<h3>خلاصه درخواست عضویت</h3>
+<div id="result"></div>
+<button type="button" id="copy">کپی اطلاعات</button>
+<button type="button" id="send">باز کردن چت لیدر در بله</button>
+<p id="status"></p>
+</section>
+
+<footer>SKY-MOSSAD | CLAN REGISTRATION</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim() || "ثبت نشده";
+let message = "";
+
+$("register").addEventListener("submit", e => {
+  e.preventDefault();
+
+  message =
+`★ درخواست عضویت SKY-MOSSAD ★
+
+نام بازیکن: ${val("name")}
+آیدی بازی: ${val("gameid")}
+رنک: ${val("rank")}
+مدت فعالیت: ${val("duration")}
+نوع ارتش: ${val("army")}
+تمام ارتش‌ها: ${val("allarmy")}
+سابقه خرید: ${val("purchase")}
+سن: ${val("age")}
+برد: ${val("wins")}
+باخت: ${val("losses")}
+توضیحات: ${val("notes")}
+
+درخواست عضویت در کلن SKY-MOSSAD`;
+
+  $("result").textContent = message;
+  $("summary").hidden = false;
+  $("summary").scrollIntoView({behavior:"smooth"});
+});
+
+$("copy").onclick = async () => {
+  try{
+    await navigator.clipboard.writeText(message);
+    $("status").textContent = "اطلاعات کپی شد.";
+  }catch{
+    $("status").textContent =
+      "متن خلاصه را انتخاب و دستی کپی کنید.";
+  }
+};
+
+$("send").onclick = () => {
+  const leader = $("leader").value;
+  window.open("https://ble.ir/" + leader,"_blank");
+  $("status").textContent =
+    "اطلاعات را کپی کنید و در چت لیدر ارسال کنید.";
+};
+</script>
+</body>
+</html>
