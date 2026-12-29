@@ -89,15 +89,24 @@ footer{
   font-size:12px;
   margin-top:25px;
 }
-</style>
+
+.intro-link{display:block;text-align:center;text-decoration:none;color:#ffe3a0;border:1px solid #b68a3b;border-radius:12px;padding:14px;margin:16px 0;background:linear-gradient(120deg,#211a0e,#6c501c,#211a0e);font-weight:bold}
+.intro-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#intro-page{min-height:100vh;padding:24px 12px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 20%,#b88b3b55,transparent 48%),radial-gradient(ellipse at 85% 80%,#e5b65144,transparent 45%)}
+#intro-page[hidden],#home-page[hidden]{display:none!important}
+.glass-panel{width:min(100%,620px);padding:clamp(22px,5vw,42px);border:1px solid #e5c57d88;border-radius:26px;background:rgba(30,26,20,.58);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 48px #0008,inset 0 1px 1px #fff3;line-height:2}
+.glass-panel h1{text-align:center;letter-spacing:0;direction:rtl}
+.glass-panel .crest{text-align:center;color:#ffd76a;font-size:48px;text-shadow:0 0 20px #d4af37}
+
 </head>
 
 <body>
-<main class="container">
+<main class="container" id="home-page">
 <header>
 <div class="logo">★</div>
 <h1>SKY-MOSSAD</h1>
 <p>سامانه ثبت‌نام کلن بازی جنگ جزیره</p>
+<a class="intro-link" href="#intro">معرفی کلن اسکای</a>
 </header>
 
 <form id="register">
@@ -160,7 +169,47 @@ footer{
 <footer>SKY-MOSSAD | CLAN REGISTRATION</footer>
 </main>
 
+<section id="intro-page" hidden>
+<article class="glass-panel clan-intro">
+<div class="crest">★</div>
+<h1>معرفی کلن اسکای</h1>
+<section class="intro-field">
+<h2>تصویر کلن</h2>
+<img src="clan-intro.webp" alt="تصویر معرفی کلن SKY CLAN" loading="lazy">
+</section>
+<section class="intro-field">
+<h2>𓄂SKY CLAN𓆃</h2>
+<h3>اساسنامه قانونی</h3>
+<ul>
+<li>رعایت احترام در گفتار در فضای کلن</li>
+<li>فعال بودن</li>
+<li>احترام به عقاید و افکار دینی و سیاسی و.........</li>
+<li>ادب اساس رفتار است</li>
+<li>گذاشتن تگ برای همه اعضا حتی لیدرها الزامی است</li>
+</ul>
+<h3>اساسنامه توضیحی</h3>
+<p>کلن SKY کلنی قدیمی بوده که در اثر تحولات و تلاطم‌ها فراز و نشیب‌های بسیاری را پشت سر گذاشته و از هر سختی و موقعیتی عبور کرده.</p>
+<p>فضای این کلن طبق اساسنامه قانونی است.</p>
+<p>این کلن صرفاً به دنبال پلیر و گسترش در فضای بازی نیست بلکه دنبال ایجاد فضای سالم برای گفت‌وگو در کنار بازی است.</p>
+<p>هیچ اختلاف و تبعیضی در بین اعضای ارشد و لیدرها با اعضای عادی وجود ندارد و همه در برابر کلن مسئول و دارای حقوق و تکالیفی هستند و جایگاه تغییری ایجاد نخواهد کرد. این گفته در رفتار مشخص است.</p>
+<p>فرآیند ورود توسط وزارت اطلاعات یعنی <strong>SKY MOSSAD</strong> و پس از تأیید وزیر اطلاعات انجام شده و شما وارد کلن خواهید شد.</p>
+<p>لازم به گفتار است که کلن اسکای کاملاً از حاشیه خارج است و هیچ‌گونه حاشیه و جدالی در این کلن وجود ندارد. به همین دلیل بر اعضا الزامی است تا از افکندن حاشیه و.......... چه در فضای کلن و چه در فضای بازی که موجب شود کلن وارد هرگونه حاشیه شود پرهیز کنند. در غیر این صورت حق بن فرد توسط لیدرها محفوظ است.</p>
+<p>در نهایت SKY کلنی بزرگ و قدیمی اما کم‌سر و صداست که نه نشانه ضعف آن بلکه نشانه شعور و احترام کلن برای سایرین است.</p>
+<p class="clan-motto">𓆃با طوفان نلرزیدیم که با نسیمی از پای برویم𓄂</p>
+</section>
+<a class="intro-link" href="#home">بازگشت به ثبت‌نام</a>
+</article>
+</section>
 <script>
+function showPage(){
+  const intro = location.hash === "#intro";
+  document.getElementById("home-page").hidden = intro;
+  document.getElementById("intro-page").hidden = !intro;
+  document.title = intro ? "معرفی کلن اسکای | SKY-MOSSAD" : "SKY-MOSSAD | ثبت‌نام کلن";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",showPage);
+showPage();
 const $ = id => document.getElementById(id);
 const val = id => $(id).value.trim() || "ثبت نشده";
 let message = "";
