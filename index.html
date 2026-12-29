@@ -102,11 +102,15 @@ footer{
 .clan-motto{color:#ffd76a;text-align:center;font-weight:bold}
 .glass-panel .crest{text-align:center;color:#ffd76a;font-size:48px;text-shadow:0 0 20px #d4af37}
 
+
+.read-confirm{display:flex;align-items:center;gap:12px;cursor:pointer;line-height:1.8}
+.read-confirm input{width:22px;height:22px;flex-shrink:0;accent-color:#d4af37}
+#go-register[hidden]{display:none!important}
 </style>
 </head>
 
 <body>
-<main class="container" id="home-page">
+<main class="container" id="home-page" hidden>
 <header>
 <div class="logo">★</div>
 <h1>SKY-MOSSAD</h1>
@@ -174,7 +178,7 @@ footer{
 <footer>SKY-MOSSAD | CLAN REGISTRATION</footer>
 </main>
 
-<section id="intro-page" hidden>
+<section id="intro-page">
 <article class="glass-panel clan-intro">
 <div class="crest">★</div>
 <h1>معرفی کلن اسکای</h1>
@@ -202,17 +206,31 @@ footer{
 <p>در نهایت SKY کلنی بزرگ و قدیمی اما کم‌سر و صداست که نه نشانه ضعف آن بلکه نشانه شعور و احترام کلن برای سایرین است.</p>
 <p class="clan-motto">𓆃با طوفان نلرزیدیم که با نسیمی از پای برویم𓄂</p>
 </section>
-<a class="intro-link" href="#home">بازگشت به ثبت‌نام</a>
+<section class="intro-field" aria-label="تأیید مطالعه">
+<label class="read-confirm" for="read-confirm"><input type="checkbox" id="read-confirm"> معرفی‌نامه کلن را مطالعه کرده‌ام.</label>
+<button type="button" id="go-register" hidden>رفتن به صفحه ثبت‌نام</button>
+</section>
 </article>
 </section>
 <script>
+let readConfirmed = false;
 function showPage(){
-  const intro = location.hash === "#intro";
-  document.getElementById("home-page").hidden = intro;
-  document.getElementById("intro-page").hidden = !intro;
-  document.title = intro ? "معرفی کلن اسکای | SKY-MOSSAD" : "SKY-MOSSAD | ثبت‌نام کلن";
+  const home = location.hash === "#home" && readConfirmed;
+  document.getElementById("home-page").hidden = !home;
+  document.getElementById("intro-page").hidden = home;
+  document.title = home ? "SKY-MOSSAD | ثبت‌نام کلن" : "معرفی کلن اسکای | SKY-MOSSAD";
   window.scrollTo(0,0);
 }
+const readBox = document.getElementById("read-confirm");
+const goRegister = document.getElementById("go-register");
+readBox.checked = false;
+readBox.addEventListener("change", () => {
+  readConfirmed = readBox.checked;
+  goRegister.hidden = !readConfirmed;
+});
+goRegister.addEventListener("click", () => {
+  if (readConfirmed) { location.hash = "home"; showPage(); }
+});
 window.addEventListener("hashchange",showPage);
 showPage();
 const $ = id => document.getElementById(id);
